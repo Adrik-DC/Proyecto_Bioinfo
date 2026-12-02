@@ -1,0 +1,40 @@
+---
+title: "Proyecto Bioinfo"
+format: html
+editor: visual
+---
+
+# **Introducción:**
+
+## Contexto
+
+La población prehispanica mexicana sufrio cambios severos con la llegada de la conquista española por lo que para analizar la historia de la población mexicana nativa se recuperar muestras de mtDNA para reconstruir las filogenias y evolución de estas.
+
+## Pregunta
+
+¿Cuál es la estructura filogenética y las relaciones de parentesco entre los distintos haplogrupos pertenecientes a los macrogrupos pertenecientes a México en poblaciones prehispánicas de México?
+
+# **Datos y metodología:**
+
+## Archivos
+
+## Variables
+
+## Procedimientos utilizados:
+
+# **Resultados:**
+
+## Tabla descriptiva y dos visualizaciones.
+
+# **Discusión:**
+
+## Interpretación y limitaciones
+
+# **Conclusiones:**
+
+## Hallazgos principales y posibles preguntas futuras.
+
+Todo proyecto debe:
+
+1.  Usar **R** y entregar el reporte en Quarto.
+2.  Seguir las mejores prácticas de reproducibilidad: accesiones, scripts, versiones de software y paquetes.
