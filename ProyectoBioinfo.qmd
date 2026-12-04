@@ -1,40 +1,300 @@
 ---
 title: "Proyecto Bioinfo"
-format: html
 editor: visual
+project:
+  type: default
+  output-dir: docs
+
+format:
+  html:
+    toc: true
+    toc-title: "Contenido"
+    toc-depth: 3
+    toc-location: left
+    code-fold: true
+    code-summary: "Ver código"
+    code-tools: true
+    embed-resources: true
+    number-sections: true
+    smooth-scroll: true
+
+    # Apariencia
+    theme:
+      - cosmo
+      - estilos.scss
+    mainfont: "Arial"
+    fontsize: 12pt
+
+    # Distribución de la página
+    page-layout: article
+
+execute:
+  echo: true
+  warning: false
+  message: false
+
+lang: es
 ---
+
+```{r}
+rm(list = ls())
+```
+
+```{r}
+library(readr)
+library(dplyr)
+library(stringr)
+library(ggplot2)
+library(tidyr)
+library(DiagrammeR)
+library(gt)
+library(IRdisplay)
+```
 
 # **Introducción:**
 
+## Equipo 1
+
+Adrik Daniel Cornejo Molina
+
+Rodrigo Lopez Tesillo
+
+Camila Torres Rojas
+
+## Abstract
+
+El mtDNA es usado en la paleogenómica debido a propiedades y características que ayudan a reconstruirlo y extraerlo aun con el paso de los años, características como el alto número de mitocondrias en los organismos, su mayor resistencia estructural y la ausencia de recombinación en cada generación.
+
+En México los macrogrupos mitocondriales son 4: A2, B2, C1 y D1, estos demuestran el cuello de botella que se generó al cruzar el estrecho de Beringia y demuestran correlación con la zona geográfica. Por ejemplo, el haplogrupo A2 predomina en Mesoamérica, mientras que B2 y C1 tienen frecuencias mucho más altas en el norte y Aridoamérica.
+
+Para este proyecto se utilizaran muestras de mtDNA antiguo pertenecientes a poblaciones prehispánicas de México, Homo sapiens, recolectadas a lo largo del país.
+
+El resultado fueron 4 árboles filogenéticos de cada macrogrupo que nos permite identificar una pequeña parte de la historia demográfica de las poblaciones, lamentablemente debido a la falta de meta datos no es posible hacer muchas interpretaciones.
+
 ## Contexto
 
-La población prehispanica mexicana sufrio cambios severos con la llegada de la conquista española por lo que para analizar la historia de la población mexicana nativa se recuperar muestras de mtDNA para reconstruir las filogenias y evolución de estas.
+Las poblaciones prehispánicas de México sufrieron cambios demográficos severos tras el contacto europeo y la conquista española, lo que provocó una pérdida significativa de diversidad genética en las poblaciones contemporáneas.
 
 ## Pregunta
 
-¿Cuál es la estructura filogenética y las relaciones de parentesco entre los distintos haplogrupos pertenecientes a los macrogrupos pertenecientes a México en poblaciones prehispánicas de México?
+¿Cuál es la estructura filogenética y las relaciones de parentesco entre los distintos haplogrupos pertenecientes a los macrogrupos dominantes en el México prehispánico?
 
 # **Datos y metodología:**
 
-## Archivos
+## Datos:
 
-## Variables
+Los datos usados pertenecen a las investigaciones realizadas en: [Kumar](https://pmc.ncbi.nlm.nih.gov/articles/PMC3217880/#sec25) (Solo se usaron los datos pertenecientes a México) y [Flores](https://pubmed.ncbi.nlm.nih.gov/42030421/)
+
+| Articulo | Autor Principal | DOI | Tipo de dato | Formato |
+|---------------|---------------|---------------|---------------|---------------|
+| Large scale mitochondrial sequencing in Mexican Americans suggests a reappraisal of Native American origins | Satish Kumar | 10.1186/1471-2148-11-293 | Genomas mitocondriales de poblaciones prehispánicas de México | Whole mitochondrial genome |
+| Demographic History of Indigenous Populations in Mexico Explored Through Whole Mitogenome Analysis | Marlen Flores-Huacuja | 10.1093/gbe/evag102 | Genomas mitocondriales de poblaciones prehispánicas de México | Whole mitochondrial genome |
+
+## Tabla descriptiva
+
+[Tabla descriptiva](https://github.com/Adrik-DC/Proyecto_Bioinfo/blob/main/Tablas/Tabla_Bioinfo_Mitocondrial.tsv)
+
+Primeras filas de la tabla:
+
+![](images/clipboard-1070599764.png)
 
 ## Procedimientos utilizados:
 
+Diagrama de flujo:
+
+```{mermaid}
+%%| fig-width: 10
+%%| fig-cap: "Flujo de trabajo bioinformático para la reconstrucción filogenética de mtDNA antiguo (Macrohaplogrupo B2)."
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'primaryColor': '#f8fafc',
+    'primaryTextColor': '#1e293b',
+    'primaryBorderColor': '#94a3b8',
+    'lineColor': '#475569',
+    'secondaryColor': '#f1f5f9',
+    'tertiaryColor': '#ffffff',
+    'edgeLabelBackground': '#ffffff',
+    'fontSize': '14px'
+  },
+  'flowchart': {
+    'padding': 20,
+    'subGraphTitleMargin': {
+      'top': 10,
+      'bottom': 15
+    }
+  }
+}}%%
+
+flowchart TD
+    %% Estilos de nodos y contenedores
+    classDef step fill:#f0f4f8,stroke:#2b6cb0,stroke-width:2px,color:#1a202c
+    classDef file fill:#fffaf0,stroke:#dd6b20,stroke-width:1.5px,color:#1a202c
+    classDef tool fill:#e6fffa,stroke:#2c7a7b,stroke-width:1.5px,color:#1a202c
+    classDef container fill:#f8fafc,stroke:#cbd5e1,stroke-width:1.5px,color:#0f172a
+
+    subgraph P1 ["Paso 1: Obtención<br/>de Datos (NCBI)"]
+        A1[("GenBank (nuccore)")]:::file -->|"efetch -format fasta"| A2["Secuencias individuales (.fasta)"]:::file
+    end
+
+    subgraph P2 ["Paso 2: Clasificación<br/>de Haplogrupos"]
+        A2 --> B1["Haplogrep3 v3.3.2<br/>(phylotree-rcrs@17.3)"]:::tool
+        B1 -->|"--extend-report"| B2["Reportes individuales (.csv)"]:::file
+        B2 -->|"head / tail (Bash)"| B3["Matriz consolidada (.csv)"]:::file
+    end
+
+    subgraph P3 ["Paso 3: Filtrado y<br/>Consolidación (B2)"]
+        B3 -->|"awk (Regex B2)"| C1["ids_B2.txt"]:::file
+        C1 & A2 -->|"ids.sh (Bucle cat)"| C2["Multi-FASTA B2<br/>(B2_kumar.fasta)"]:::file
+    end
+
+    subgraph P4 ["Paso 4: Inclusión<br/>de Outgroup"]
+        D1[("NCBI: NC_012920.1")]:::file -->|"efetch"| D2["rCRS.fasta"]:::file
+        C2 & D2 -->|"Concatenación"| D3["B2_listo.fasta"]:::file
+    end
+
+    subgraph P5 ["Paso 5: Alineamiento<br/>Múltiple (MSA)"]
+        D3 --> E1["MAFFT v7.526<br/>(--auto --thread -1)"]:::tool
+        E1 --> E2["B2_alineado.fasta"]:::file
+    end
+
+    subgraph P6 ["Paso 6: Filogenia por<br/>Máxima Verosimilitud"]
+        E2 --> F1["raxml-ng --check"]:::tool
+        F1 --> F2["raxml-ng --parse<br/>(Formato binario .rba)"]:::tool
+        F2 --> F3["raxml-ng --all<br/>(Modelo GTR+G | 1000 Bootstrap)"]:::tool
+        F3 --> F4["arbol_B2.raxml.support<br/>(Newick)"]:::file
+    end
+
+    subgraph P7 ["Paso 7: Visualización<br/>e Interpretación"]
+        F4 --> G1["R (ggtree) / FigTree / iTOL"]:::tool
+        G1 --> G2["Enraizamiento en rCRS<br/>y análisis de clados B2"]:::step
+    end
+
+    %% Aplicar estilo claro a todos los subgrafos
+    class P1,P2,P3,P4,P5,P6,P7 container
+```
+
+Versiones ocupadas:
+
+1.  [Haplogrep3](https://haplogrep.i-med.ac.at/)
+
+    1.  Versión: 3.3.2 (2026/Jun/9)
+
+    2.  phylotree rcrs\@17.3 (2026/Jun/8)
+
+    3.  Consultado (2026/Dec/2)
+
+2.  MAFFT
+
+    1.  Version: v7.526 (2024/Apr/26)
+
+    2.  Consultado (2026/Dec/2)
+
+3.  RAxML-NG
+
+    1.  Versión: 1.2.2 (2024/Apr/11)
+
+    2.  Consultado (2026/Dec/2)
+
+## Aplicación de lo visto en el curso
+
+La selección de las herramientas en este flujo de trabajo responde a la necesidad de automatizar el procesamiento de genomas mitocondriales completos (\~16.5 kb) con rigor estadístico. Para la fase inicial de obtención y curación de datos, se eligió Entrez Direct (efetch) debido a que permite descargar secuencias de GenBank de forma programática y trazable en formato FASTA. Posteriormente, se empleó Haplogrep 3 (phylotree-rcrs\@17.3) por ser el estándar en genética mitocondrial humana; a diferencia de herramientas de similitud global como BLAST, Haplogrep pondera mutaciones diagnósticas y tolera sitios faltantes propios del ADN antiguo degradado. El filtrado de linajes se resolvió con GNU awk y Bash por su capacidad para procesar archivos de texto sin saturar la memoria RAM y aplicar expresiones regulares estrictas que aíslan sublinajes exactos sin falsos positivos.
+
+Para la etapa de alineamiento e inferencia evolutiva, se incorporó la secuencia de referencia rCRS (NC_012920.1) como grupo externo (outgroup) para estandarizar las coordenadas genómicas y enraizar los clados nativos americanos. El alineamiento múltiple se ejecutó con MAFFT (--auto), seleccionado por su superioridad computacional frente a alineadores clásicos como ClustalW o MUSCLE al emplear transformadas rápidas de Fourier, logrando alinear cientos de mitogenomas completos con alta precisión.
+
+Finalmente, la reconstrucción filogenética se realizó mediante Máxima Verosimilitud en RAxML-NG bajo el modelo GTR+G, una arquitectura optimizada para paralelizar miles de réplicas de bootstrap y modelar tanto las tasas desiguales de sustitución nucleotídica como la marcada heterogeneidad mutacional entre regiones hipervariables (D-loop) y genes conservados. Los árboles resultantes se procesaron en R con ggtree, permitiendo vincular las topologías con metadatos arqueológicos y geográficos de forma reproducible en gráficos vectoriales.
+
 # **Resultados:**
 
-## Tabla descriptiva y dos visualizaciones.
+```{r}
+# Cargar los datos
+merge_mtDNA_flores.tsv = read_tsv("~/merge_mtDNA_flores.tsv", col_select = c(SampleID, Haplogroup), show_col_types = FALSE)
+
+merge_mtDNA_kumar.tsv = read_tsv("~/merge_mtDNA_kumar.tsv", col_select = c(SampleID, Haplogroup), show_col_types = FALSE)
+```
+
+```{r}
+# Juntarlos
+
+flores_conteo_haplogrupos <- merge_mtDNA_flores.tsv |>
+  mutate(Macro_Haplogroup = str_extract(Haplogroup, "^[A-Z]+[0-9]*")) |>
+  count(Macro_Haplogroup, sort = TRUE)
+
+kumar_conteo_haplogrupos = merge_mtDNA_kumar.tsv |>
+  mutate(Macro_Haplogroup = str_extract(Haplogroup, "^[A-Z]+[0-9]*")) |>
+  count(Macro_Haplogroup, sort = TRUE)
+
+datos_combinados <- bind_rows(
+  "Flores" = flores_conteo_haplogrupos,
+  "Kumar" = kumar_conteo_haplogrupos,
+  .id = "Dataset"
+) |>
+  complete(Dataset, Macro_Haplogroup, fill = list(n = 0))
+
+ggplot(datos_combinados, aes(x = reorder(Macro_Haplogroup, -n, FUN = sum), y = n, fill = Dataset)) +
+  geom_col(position = position_dodge(width = 0.8), width = 0.75) +
+  geom_text(
+    aes(label = n),
+    position = position_dodge(width = 0.8),
+    vjust = -0.4,
+    size = 3.2
+  ) +
+  scale_fill_manual(values = c("Flores" = "#2b5c8f", "Kumar" = "#b83a2d")) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
+  labs(
+    x = "Macrogrupos mitocondriales",
+    y = "Muestras obtenidas",
+    fill = "Dataset"
+  ) +
+  theme_minimal()
+```
+
+## Árboles Filogeneticos
+
+[Árboles](https://github.com/Adrik-DC/Proyecto_Bioinfo/tree/main/figuras)
 
 # **Discusión:**
 
-## Interpretación y limitaciones
+## Interpretación y limitaciones:
+
+Los datos corroboraron la presencia de los macrogrupos principales esperados en las muestras de las poblaciones, una de las limitaciones de este estudio, es la baja cobertura de muestras, aunque son bastante generosas dado que son alrededor de 500, sigue siendo un porcentaje pequeño para muestrear a toda la población.
+
+No podemos hacer conclusiones reales de la distribución a lo largo del tiempo, pues ahora habría que comparar con muestras actuales para poder observar cómo se comportan estos macrogrupos a lo largo del tiempo hasta la actualidad. Así mismo recordar que los genomas mitocondriales funcionan muy bien para observar la historia y los procesos demográficos, pero no sustituyen al genoma nuclear para la caracterización de las poblaciones en esa época.
+
+Por lo que por ahora nos limitamos a observar lo emparentado de los individuos dado las filogenias de los macrogrupos, observando como ciertos haplogrupos caen en poblaciones específicas y otros saltan, demostrando que las poblaciones prehispánicas no eran estáticas, sino que había procesos de mestizaje e intercambio génico aparente.
 
 # **Conclusiones:**
 
-## Hallazgos principales y posibles preguntas futuras.
+## Hallazgos principales
 
-Todo proyecto debe:
+Al revisar los árboles filogenéticos de los cuatro macrohaplogrupos fundadores (**A2, B2, C1 y D1**), ya se empieza a dibujar un panorama bastante claro sobre la diversidad materna de nuestras muestras, pero también queda evidente hacia dónde tenemos que llevar el análisis.
 
-1.  Usar **R** y entregar el reporte en Quarto.
-2.  Seguir las mejores prácticas de reproducibilidad: accesiones, scripts, versiones de software y paquetes.
+Hay una diferencia marcada en la abundancia de cada linaje: **A2** y **B2** ($n=152$) son los pesos pesados de la muestra, seguidos por **C1** ($n=99$), mientras que **D1** ($n=38$) aparece en menor proporción. Esta distribución encaja muy bien con lo que se espera para poblaciones de Mesoamérica y México
+
+Además, si nos fijamos en la forma de los árboles, todos muestran esa típica estructura en "peine": muchas ramas cortas saliendo casi al mismo tiempo desde la base de cada grupo, lo que nos habla de una expansión demográfica acelerada tras el poblamiento inicial. Dentro de esta diversidad, hay clados que resaltan porque agrupan a muchos individuos con buen soporte estadístico, como **B2t**, **B2+16278**, **C1d1** o **C1c5**, sugiriendo expansiones locales específicas. Por otro lado, también nos topamos con varias secuencias que se quedaron clasificadas solo a nivel basal (`A2`, `B2`, `C1`, `D1`) y que se agrupan entre ellas; esto es interesante porque podría significar que tenemos mutaciones privadas compartidas o sub-linajes locales que todavía no están bien descritos en la literatura.
+
+## ¿Qué sigue?
+
+Para que estas topologías pasen de ser "ramas bonitas" a contar una historia evolutiva completa, el siguiente paso natural gira en torno a tres ejes:
+
+- **Pulir los metadatos:** Vemos que las muestras se agrupan en clados claros, pero sin el contexto completo nos falta saber el *porqué*. Al integrar y limpiar bien los metadatos (ubicación geográfica exacta, sitio arqueológico, datación o contexto cultural), podremos responder si estos clados corresponden a regiones específicas, si hubo aislamiento entre comunidades o si, por el contrario, vemos el mismo sub-haplogrupo regado por todos lados indicando flujo génico y movilidad materna.
+
+- **Sumar más muestras antiguas:** Hay grupos como **D1** ($n=38$) donde todavía tenemos poca resolución para ver su estructura interna a detalle. Incluir más genomas antiguos, especialmente de regiones o periodos temporales poco representados, nos va a permitir confirmar si esos pequeños grupos de muestras basales sin sub-clasificar son realmente linajes locales nuevos y cuándo empezaron a divergir.
+
+- **Cruzar con muestras contemporáneas:** Usar secuencias de poblaciones actuales (tanto indígenas como mestizas) en estas mismas filogenias va a ser clave para evaluar la **continuidad genética**. Nos permitirá ver qué tanto de la diversidad materna prehispánica sobrevivió hasta hoy, qué linajes antiguos se perdieron (posiblemente por cuellos de botella tras el contacto europeo) y cómo se conectan directamente las poblaciones del pasado con las comunidades actuales de cada región.
+
+# Bibliografia
+
+*Fuentes de datos (Mitogenomas de México)*
+
+•⁠ ⁠Flores-Huacuja, M., et al. (2026). Genome Biology and Evolution. DOI: ⁠ 10.1093/gbe/evag102 ⁠
+
+•⁠ ⁠Kumar, S., Bellis, C., Zlojutro, M., Melton, P. E., Blangero, J., & Curran, J. E. (2011). BMC Evolutionary Biology. DOI: ⁠ 10.1186/1471-2148-11-293 ⁠
+
+*Algoritmos y herramientas bioinformáticas*
+
+•⁠ ⁠Katoh, K., & Standley, D. M. (2013). Molecular Biology and Evolution. DOI: ⁠ 10.1093/molbev/mst010 ⁠ (MAFFT)
+
+•⁠ ⁠Kozlov, A. M., Darriba, D., Flouri, T., Morel, B., & Stamatakis, A. (2019). Bioinformatics. DOI: ⁠ 10.1093/bioinformatics/btz305 ⁠ (RAxML-NG)
+
+•⁠ ⁠Schönherr, S., Weissensteiner, H., Kronenberg, F., & Forer, L. (2023). Nucleic Acids Research. DOI: ⁠ 10.1093/nar/gkad284 ⁠ (Haplogrep 3)
