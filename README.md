@@ -12,12 +12,6 @@ Reconstrucción filogenética y análisis de diversidad materna de mitogenomas c
 ## 🎯 Objetivo del Proyecto
 Evaluar la estructura filogenética, el parentesco y la diversidad interna de los cuatro macrohaplogrupos mitocondriales fundadores de América (**A2, B2, C1 y D1**) en muestras prehispánicas de México, con el fin de explorar patrones demográficos, expansiones locales y dinámicas de flujo génico materno previas al contacto europeo.
 
-## 🧬 Fuentes de Datos
-Se analizaron ~500 secuencias completas de ADN mitocondrial antiguo provenientes de México, obtenidas de GenBank a partir de dos estudios de referencia:
-* **Kumar et al. (2011):** *Large scale mitochondrial sequencing in Mexican Americans suggests a reappraisal of Native American origins* (`DOI: 10.1186/1471-2148-11-293`) — subconjunto correspondiente a México.
-* **Flores-Huacuja et al.:** *Demographic History of Indigenous Populations in Mexico Explored Through Whole Mitogenome Analysis* (`DOI: 10.1093/gbe/evag102`).
-* **Grupo externo (Outgroup):** Secuencia de referencia humana rCRS (`NC_012920.1`).
-
 ## ⚙️ Flujo de Trabajo y Herramientas
 El pipeline automatizado procesa secuencias crudas desde NCBI hasta la visualización filogenética:
 
@@ -39,6 +33,7 @@ El pipeline automatizado procesa secuencias crudas desde NCBI hasta la visualiza
 * `figuras/`: Árboles filogenéticos resultantes para los macrohaplogrupos **A2, B2, C1 y D1** ([ver figuras](https://github.com/Adrik-DC/Proyecto_Bioinfo/tree/main/figuras)).
 * `scripts/`: Bash, numerados en el orden en que se corren
 * `tablas/`: Las tablas generadas
+* `Datos/`: Los datos usados
 
 ## 🚀 Próximos Pasos
 * **Curación de metadatos:** Integrar coordenadas geográficas exactas, sitios arqueológicos y dataciones para asociar los clados con regiones y periodos específicos.
