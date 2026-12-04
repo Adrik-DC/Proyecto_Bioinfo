@@ -1,4 +1,4 @@
-## 🧬 Fuentes de Datos
+## Fuentes de Datos
 Se analizaron ~500 secuencias completas de ADN mitocondrial antiguo provenientes de México, obtenidas de GenBank a partir de dos estudios de referencia:
 * **Kumar et al. (2011):** *Large scale mitochondrial sequencing in Mexican Americans suggests a reappraisal of Native American origins* (`DOI: 10.1186/1471-2148-11-293`) — subconjunto correspondiente a México.
   Accesión el 30 de Noviembre del 2026
