@@ -1,5 +1,7 @@
 # Proyecto_Bioinf
 
+[Pagina](https://adrik-dc.github.io/Proyecto_Bioinfo/docs/) 
+
 # Análisis Filogenético de ADN Mitocondrial Antiguo en México (Macrohaplogrupos A2, B2, C1 y D1)
 
 Reconstrucción filogenética y análisis de diversidad materna de mitogenomas completos (~16.5 kb) pertenecientes a poblaciones prehispánicas de México. Este repositorio contiene el flujo de trabajo bioinformático, scripts de procesamiento y el reporte reproducible desarrollado en Quarto y R.
