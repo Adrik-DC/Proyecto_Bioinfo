@@ -1,6 +1,7 @@
-# Proyecto_Bioinf
+# Proyecto_Bioinfo
 
 [Pagina](https://adrik-dc.github.io/Proyecto_Bioinfo/docs/) 
+[Presentacion](https://www.canva.com/design/DAHcueU5Mvc/JvC33PVJ80GhjUayagvWrg/edit)
 
 # Análisis Filogenético de ADN Mitocondrial Antiguo en México (Macrohaplogrupos A2, B2, C1 y D1)
 
