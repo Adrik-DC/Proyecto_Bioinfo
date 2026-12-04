@@ -1,0 +1,83 @@
+
+RAxML-NG v. 1.2.2 released on 11.04.2024 by The Exelixis Lab.
+Developed by: Alexey M. Kozlov and Alexandros Stamatakis.
+Contributors: Diego Darriba, Tomas Flouri, Benoit Morel, Sarah Lutteropp, Ben Bettisworth, Julia Haag, Anastasis Togkousidis.
+Latest version: https://github.com/amkozlov/raxml-ng
+Questions/problems/suggestions? Please visit: https://groups.google.com/forum/#!forum/raxml
+
+System: AMD Ryzen 5 7535HS with Radeon Graphics, 6 cores, 6 GB RAM
+
+RAxML-NG was called at 02-Dec-2026 03:07:18 as follows:
+
+raxml-ng --check --msa A2_alineado.fasta --model GTR+G --prefix chequeo_A2
+
+Analysis options:
+  run mode: Alignment validation
+  start tree(s): 
+  random seed: 1796202438
+  SIMD kernels: AVX2
+  parallelization: coarse-grained (auto), PTHREADS (auto)
+
+[00:00:00] Reading alignment from file: A2_alineado.fasta
+[00:00:00] Loaded alignment with 330 taxa and 16582 sites
+
+WARNING: Fully undetermined columns found: 1
+
+WARNING: Sequences AM0065 and LACI-91 are exactly identical!
+WARNING: Sequences AM0097 and AM0209 are exactly identical!
+WARNING: Sequences AM0097 and AM0459 are exactly identical!
+WARNING: Sequences AM0097 and AM0469 are exactly identical!
+WARNING: Sequences AM0141 and DM0520 are exactly identical!
+WARNING: Sequences AM0331 and AM0433 are exactly identical!
+WARNING: Sequences AM0622MT and AM0830MT are exactly identical!
+WARNING: Sequences AM0627.MT and AM1861 are exactly identical!
+WARNING: Sequences AM0627.MT and AM2903 are exactly identical!
+WARNING: Sequences AM0783MT and AM0942 are exactly identical!
+WARNING: Sequences AM1140 and AM1150 are exactly identical!
+WARNING: Sequences AM1272 and AM1280 are exactly identical!
+WARNING: Sequences AM1272 and AM2958 are exactly identical!
+WARNING: Sequences AM1402.MT and DMAF0054 are exactly identical!
+WARNING: Sequences AM1426 and AM1428 are exactly identical!
+WARNING: Sequences AM1444 and AM1459.MT are exactly identical!
+WARNING: Sequences AM1578 and AM2633.MT are exactly identical!
+WARNING: Sequences AM1578 and AM2912 are exactly identical!
+WARNING: Sequences AM1578 and TEP0008MT are exactly identical!
+WARNING: Sequences AM1605MT and AM1916MT are exactly identical!
+WARNING: Sequences AM1660 and AM1682 are exactly identical!
+WARNING: Sequences AM1699 and AM2809 are exactly identical!
+WARNING: Sequences AM1701MT and AM3136 are exactly identical!
+WARNING: Sequences AM1819 and AM3070 are exactly identical!
+WARNING: Sequences AM1854 and AM2632 are exactly identical!
+WARNING: Sequences AM2969MT and AM3344MT are exactly identical!
+WARNING: Sequences AM3015 and AM3061 are exactly identical!
+WARNING: Sequences C-77.MT and C-85.MT are exactly identical!
+WARNING: Sequences DAMAF073 and DM1247 are exactly identical!
+WARNING: Sequences DM0282 and DM0516 are exactly identical!
+WARNING: Sequences DM0286 and DM0525 are exactly identical!
+WARNING: Sequences LACI-16 and LACI-90 are exactly identical!
+WARNING: Sequences LACI-55.MT and LACI-67.MT are exactly identical!
+WARNING: Sequences LACI-63 and LACI-70.MT are exactly identical!
+WARNING: Duplicate sequences found: 34
+
+NOTE: Reduced alignment (with duplicates and gap-only sites/taxa removed) 
+NOTE: was saved to: /home/adcornejo/proyectoB/chequeo_A2.raxml.reduced.phy
+
+Alignment comprises 1 partitions and 16581 sites
+
+Partition 0: noname
+Model: GTR+FO+G4m
+Alignment sites: 16581
+Gaps: 0.09 %
+Invariant sites: 96.66 %
+
+
+
+Alignment can be successfully read by RAxML-NG.
+
+
+Execution log saved to: /home/adcornejo/proyectoB/chequeo_A2.raxml.log
+
+Analysis started: 02-Dec-2026 03:07:18 / finished: 02-Dec-2026 03:07:18
+
+Elapsed time: 0.091 seconds
+

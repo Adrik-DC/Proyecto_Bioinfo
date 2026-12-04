@@ -1,0 +1,47 @@
+
+RAxML-NG v. 1.2.2 released on 11.04.2024 by The Exelixis Lab.
+Developed by: Alexey M. Kozlov and Alexandros Stamatakis.
+Contributors: Diego Darriba, Tomas Flouri, Benoit Morel, Sarah Lutteropp, Ben Bettisworth, Julia Haag, Anastasis Togkousidis.
+Latest version: https://github.com/amkozlov/raxml-ng
+Questions/problems/suggestions? Please visit: https://groups.google.com/forum/#!forum/raxml
+
+System: AMD Ryzen 5 7535HS with Radeon Graphics, 6 cores, 6 GB RAM
+
+RAxML-NG was called at 02-Dec-2026 03:29:30 as follows:
+
+raxml-ng --check --msa D1_alineado.fasta --model GTR+G --prefix chequeo_D1
+
+Analysis options:
+  run mode: Alignment validation
+  start tree(s): 
+  random seed: 1796203770
+  SIMD kernels: AVX2
+  parallelization: coarse-grained (auto), PTHREADS (auto)
+
+[00:00:00] Reading alignment from file: D1_alineado.fasta
+[00:00:00] Loaded alignment with 39 taxa and 16572 sites
+
+WARNING: Fully undetermined columns found: 1
+
+NOTE: Reduced alignment (with duplicates and gap-only sites/taxa removed) 
+NOTE: was saved to: /home/adcornejo/proyectoB/chequeo_D1.raxml.reduced.phy
+
+Alignment comprises 1 partitions and 16571 sites
+
+Partition 0: noname
+Model: GTR+FO+G4m
+Alignment sites: 16571
+Gaps: 0.02 %
+Invariant sites: 99.12 %
+
+
+
+Alignment can be successfully read by RAxML-NG.
+
+
+Execution log saved to: /home/adcornejo/proyectoB/chequeo_D1.raxml.log
+
+Analysis started: 02-Dec-2026 03:29:30 / finished: 02-Dec-2026 03:29:30
+
+Elapsed time: 0.013 seconds
+

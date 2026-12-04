@@ -1,0 +1,71 @@
+
+RAxML-NG v. 1.2.2 released on 11.04.2024 by The Exelixis Lab.
+Developed by: Alexey M. Kozlov and Alexandros Stamatakis.
+Contributors: Diego Darriba, Tomas Flouri, Benoit Morel, Sarah Lutteropp, Ben Bettisworth, Julia Haag, Anastasis Togkousidis.
+Latest version: https://github.com/amkozlov/raxml-ng
+Questions/problems/suggestions? Please visit: https://groups.google.com/forum/#!forum/raxml
+
+System: AMD Ryzen 5 7535HS with Radeon Graphics, 6 cores, 6 GB RAM
+
+RAxML-NG was called at 02-Dec-2026 03:11:15 as follows:
+
+raxml-ng --parse --msa C1_alineado.fasta --model GTR+G --prefix parse_C1
+
+Analysis options:
+  run mode: Alignment parsing and compression
+  start tree(s): 
+  random seed: 1796202675
+  tip-inner: OFF
+  pattern compression: ON
+  per-rate scalers: OFF
+  site repeats: ON
+  logLH epsilon: general: 0.100000, brlen-triplet: 1000.000000
+  branch lengths: proportional (ML estimate, algorithm: NR-FAST)
+  SIMD kernels: AVX2
+  parallelization: coarse-grained (auto), PTHREADS (auto)
+
+[00:00:00] Reading alignment from file: C1_alineado.fasta
+[00:00:00] Loaded alignment with 100 taxa and 16572 sites
+
+WARNING: Fully undetermined columns found: 1
+
+WARNING: Sequences AM0114MT and AM1649MT are exactly identical!
+WARNING: Sequences AM0645MT and AM1169MT are exactly identical!
+WARNING: Sequences AM0645MT and AM2485MT are exactly identical!
+WARNING: Sequences AM0645MT and TEP0004 are exactly identical!
+WARNING: Sequences AM1490MT and AM3343MT are exactly identical!
+WARNING: Sequences AM2651MT and TEP0006 are exactly identical!
+WARNING: Sequences AM3236.MT and DM1155 are exactly identical!
+WARNING: Duplicate sequences found: 7
+
+NOTE: Reduced alignment (with duplicates and gap-only sites/taxa removed) 
+NOTE: was saved to: /home/adcornejo/proyectoB/parse_C1.raxml.reduced.phy
+
+Alignment comprises 1 partitions and 203 patterns
+
+Partition 0: noname
+Model: GTR+FO+G4m
+Alignment sites / patterns: 16571 / 203
+Gaps: 0.04 %
+Invariant sites: 98.62 %
+
+
+NOTE: Binary MSA file created: parse_C1.raxml.rba
+
+
+* Estimated memory requirements                : 5 MB
+
+* Recommended number of threads / MPI processes: 1
+
+Please note that numbers given above are rough estimates only. 
+Actual memory consumption and parallel performance on your system may differ!
+
+Alignment can be successfully read by RAxML-NG.
+
+
+Execution log saved to: /home/adcornejo/proyectoB/parse_C1.raxml.log
+
+Analysis started: 02-Dec-2026 03:11:15 / finished: 02-Dec-2026 03:11:15
+
+Elapsed time: 0.023 seconds
+
